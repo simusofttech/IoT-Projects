@@ -453,6 +453,7 @@
             }
         }
     </style>
+
 </head>
 
 <body>
@@ -536,7 +537,8 @@
                 <p>
                     <strong>Purpose:</strong>
                     To control home appliances without touching physical
-                    switches by showing different hand gestures to a camera.
+                    switches by showing different numbers of fingers
+                    to a camera.
                 </p>
 
             </div>
@@ -563,7 +565,8 @@
                     <strong>Raspberry Pi</strong>
 
                     <p>
-                        Main controller that processes the camera image.
+                        Processes camera frames and controls
+                        the four relay channels.
                     </p>
 
                 </div>
@@ -658,14 +661,14 @@
                     <span>
                         <img
                             src="2 Led.png"
-                            alt="2 Leds"
+                            alt="LED"
                         >
                     </span>
 
-                    <strong>2 Leds</strong>
+                    <strong>LED</strong>
 
                     <p>
-                       Actuators.
+                        Actuators.
                     </p>
 
                 </div>
@@ -683,6 +686,23 @@
 
                     <p>
                         Actuators.
+                    </p>
+
+                </div>
+
+                <div class="requirement-card">
+
+                    <span>
+                        <img
+                            src="Buzzer.png"
+                            alt="Buzzer"
+                        >
+                    </span>
+
+                    <strong>Buzzer</strong>
+
+                    <p>
+                        Provides an audible output.
                     </p>
 
                 </div>
@@ -715,28 +735,28 @@
                         <tr>
                             <td>Relay Channel 1</td>
                             <td>IN1</td>
-                            <td>GPIO 17</td>
+                            <td>GPIO 23</td>
                             <td>LED</td>
                         </tr>
 
                         <tr>
                             <td>Relay Channel 2</td>
                             <td>IN2</td>
-                            <td>GPIO 27</td>
+                            <td>GPIO 17</td>
                             <td>Fan</td>
                         </tr>
 
                         <tr>
                             <td>Relay Channel 3</td>
                             <td>IN3</td>
-                            <td>GPIO 22</td>
+                            <td>GPIO 27</td>
                             <td>Water Pump</td>
                         </tr>
 
                         <tr>
                             <td>Relay Channel 4</td>
                             <td>IN4</td>
-                            <td>GPIO 23</td>
+                            <td>GPIO 22</td>
                             <td>Buzzer</td>
                         </tr>
 
@@ -768,8 +788,13 @@
             </div>
 
             <div class="note">
-                Many relay modules are active LOW. In an active-LOW relay,
-                GPIO LOW turns the device ON and GPIO HIGH turns it OFF.
+                The program uses GPIO Zero with active_high=False.
+                The relay outputs are OFF at startup and switch ON
+                when activated.
+
+                The device names show the suggested channel assignment.
+                Use a relay module compatible with Raspberry Pi GPIO logic
+                and a suitable external power supply for the appliances.
             </div>
 
             <div class="warning">
@@ -804,6 +829,7 @@
 
                 <p>
                     Raspberry Pi with USB camera and 4-channel relay module.
+                    Follow the updated GPIO connection table above.
                 </p>
 
             </div>
@@ -817,8 +843,10 @@
             <h2>Hand Gesture Controls</h2>
 
             <p>
-                The camera detects the number of raised fingers. Each gesture
-                controls one home appliance.
+                The camera detects the number of raised fingers.
+                The program turns ON the first relay channels
+                according to the finger count and turns the
+                remaining relay channels OFF.
             </p>
 
             <div class="gesture-grid">
@@ -827,7 +855,7 @@
 
                     <strong>One Finger</strong>
 
-                    Controls Relay Channel 1.
+                    Turns ON Relay Channel 1 only.
 
                     <p>
                         Device: <strong>LED</strong>
@@ -839,10 +867,10 @@
 
                     <strong>Two Fingers</strong>
 
-                    Controls Relay Channel 2.
+                    Turns ON Relay Channels 1 and 2.
 
                     <p>
-                        Device: <strong>Fan</strong>
+                        Devices: <strong>LED and Fan</strong>
                     </p>
 
                 </div>
@@ -851,10 +879,11 @@
 
                     <strong>Three Fingers</strong>
 
-                    Controls Relay Channel 3.
+                    Turns ON Relay Channels 1, 2 and 3.
 
                     <p>
-                        Device: <strong>Water Pump</strong>
+                        Devices:
+                        <strong>LED, Fan and Water Pump</strong>
                     </p>
 
                 </div>
@@ -863,10 +892,11 @@
 
                     <strong>Four Fingers</strong>
 
-                    Controls Relay Channel 4.
+                    Turns ON all four relay channels.
 
                     <p>
-                        Device: <strong>Buzzer</strong>
+                        Devices:
+                        <strong>LED, Fan, Water Pump and Buzzer</strong>
                     </p>
 
                 </div>
@@ -875,7 +905,21 @@
 
                     <strong>Five Fingers</strong>
 
-                    Turns all connected devices OFF.
+                    Turns ON all four relay channels.
+                    The program limits the detected finger
+                    count to four.
+
+                    <p class="status-on">
+                        All Devices ON
+                    </p>
+
+                </div>
+
+                <div class="gesture-card">
+
+                    <strong>Closed Fist / No Hand</strong>
+
+                    Turns all four relay channels OFF.
 
                     <p class="status-off">
                         All Devices OFF
@@ -887,7 +931,8 @@
 
                     <strong>Keyboard Control</strong>
 
-                    Press the Q key to close the camera and stop the program.
+                    Press the Q key to close the camera
+                    and stop the program.
 
                     <p>
                         Key: <strong>Q</strong>
@@ -898,8 +943,9 @@
             </div>
 
             <div class="note">
-                Hold the gesture steadily in front of the camera for better
-                and more reliable detection.
+                Hold one hand steadily in front of the camera.
+                The program updates the relay outputs on every frame.
+                A closed fist or no detected hand turns all outputs OFF.
             </div>
 
         </section>
@@ -910,7 +956,7 @@
 
             <!-- Required Libraries -->
 
-<section class="section" id="installation">
+<section class="section">
 
     <h2>Required Libraries</h2>
 
@@ -1187,7 +1233,7 @@ sudo make -j4</code></pre>
 
     <!-- Step 15 -->
 
-    <h3>Step 15: Install Python PyAudio</h3>
+    <h3>Step 15: Reboot Raspberry Pi</h3>
 
     <div class="code-header">
         <span>Terminal Command 15</span>
@@ -1201,144 +1247,11 @@ sudo make -j4</code></pre>
         </button>
     </div>
 
-    <pre><code id="libraryStep15">sudo apt install python3-pyaudio</code></pre>
-
-    <!-- Step 16 -->
-
-    <h3>Step 16: Install Speech Recognition</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 16</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep16', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep16">pip3 install SpeechRecognition</code></pre>
-
-    <!-- Step 17 -->
-
-    <h3>Step 17: Install PortAudio and PyAudio Packages</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 17</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep17', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep17">sudo apt install portaudio19-dev python3-pyaudio -y</code></pre>
-
-    <!-- Step 18 -->
-
-    <h3>Step 18: Install SpeechRecognition and PyAudio</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 18</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep18', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep18">pip3 install SpeechRecognition pyaudio</code></pre>
-
-    <!-- Step 19 -->
-
-    <h3>Step 19: Install FLAC</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 19</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep19', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep19">sudo apt install flac -y</code></pre>
-
-    <!-- Step 20 -->
-
-    <h3>Step 20: Configure the Audio Card</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 20</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep20', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep20">sudo nano ~/.asoundrc</code></pre>
-
-    <p>
-        Paste the following two lines inside the file:
-    </p>
-
-    <div class="code-header">
-        <span>Audio Configuration</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('audioConfiguration', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="audioConfiguration">defaults.pcm.card 1
-defaults.ctl.card 1</code></pre>
-
-    <div class="note">
-        After pasting the two lines, press
-        <strong>Ctrl + O</strong>, press <strong>Enter</strong>,
-        and then press <strong>Ctrl + X</strong>.
-    </div>
-
-    <!-- Step 21 -->
-
-    <h3>Step 21: Reboot Raspberry Pi</h3>
-
-    <div class="code-header">
-        <span>Terminal Command 21</span>
-
-        <button
-            type="button"
-            class="copy-button"
-            onclick="copyCode('libraryStep21', this)"
-        >
-            Copy
-        </button>
-    </div>
-
-    <pre><code id="libraryStep21">reboot</code></pre>
+    <pre><code id="libraryStep15">sudo reboot</code></pre>
 
     <div class="success-note">
         After rebooting, activate the virtual environment using
-        <strong>source mp-env/bin/activate</strong> before running the
+        <strong>source ~/mp-env/bin/activate</strong> before running the
         Smart Home Automation Python program.
     </div>
 
@@ -1366,238 +1279,207 @@ defaults.ctl.card 1</code></pre>
 
             </div>
 
-            <pre><code id="pythonCode">import time
-import cv2
-import RPi.GPIO as GPIO
-from cvzone.HandTrackingModule import HandDetector
+            <pre><code id="pythonCode">import cv2
+import mediapipe as mp
+from gpiozero import OutputDevice
+from time import sleep
 
-# -------------------------------
-# GPIO pin configuration
-# -------------------------------
+# =====================================
+# RASPBERRY PI GPIO CONFIGURATION
+# =====================================
 
-RELAY_LED = 17
-RELAY_FAN = 27
-RELAY_PUMP = 22
-RELAY_BUZZER = 23
+# BCM GPIO pin numbers
+relay_pins = [23, 17, 27, 22]
 
-RELAY_PINS = [
-    RELAY_LED,
-    RELAY_FAN,
-    RELAY_PUMP,
-    RELAY_BUZZER
+# Most relay boards are active LOW.
+# Change active_high to True if your
+# relay board activates with HIGH.
+
+relays = [
+    OutputDevice(pin, active_high=False,
+                 initial_value=False)
+    for pin in relay_pins
 ]
 
-# Most relay modules are active LOW.
-RELAY_ON = GPIO.LOW
-RELAY_OFF = GPIO.HIGH
+# =====================================
+# MEDIAPIPE HAND DETECTION
+# =====================================
 
-# -------------------------------
-# GPIO setup
-# -------------------------------
+mp_hands = mp.solutions.hands
+mp_draw = mp.solutions.drawing_utils
 
-GPIO.setmode(GPIO.BCM)
-GPIO.setwarnings(False)
+hands = mp_hands.Hands(
+    static_image_mode=False,
+    max_num_hands=1,
+    min_detection_confidence=0.7,
+    min_tracking_confidence=0.7
+)
 
-for relay_pin in RELAY_PINS:
-    GPIO.setup(relay_pin, GPIO.OUT)
-    GPIO.output(relay_pin, RELAY_OFF)
+# =====================================
+# FINGER COUNTING FUNCTION
+# =====================================
 
-# -------------------------------
-# Camera and hand detector
-# -------------------------------
+def count_fingers(hand_landmarks):
+
+    landmarks = hand_landmarks.landmark
+
+    fingers = 0
+
+    # Thumb detection
+    if landmarks[4].x &lt; landmarks[3].x:
+        fingers += 1
+
+    # Index finger
+    if landmarks[8].y &lt; landmarks[6].y:
+        fingers += 1
+
+    # Middle finger
+    if landmarks[12].y &lt; landmarks[10].y:
+        fingers += 1
+
+    # Ring finger
+    if landmarks[16].y &lt; landmarks[14].y:
+        fingers += 1
+
+    # Little finger
+    if landmarks[20].y &lt; landmarks[18].y:
+        fingers += 1
+
+    return fingers
+
+
+# =====================================
+# RELAY CONTROL FUNCTION
+# =====================================
+
+def control_relays(finger_count):
+
+    for i in range(4):
+
+        if i &lt; finger_count:
+            relays[i].on()
+        else:
+            relays[i].off()
+
+
+# =====================================
+# USB CAMERA INITIALIZATION
+# =====================================
 
 camera = cv2.VideoCapture(0)
 
 camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
 camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
-detector = HandDetector(
-    detectionCon=0.8,
-    maxHands=1
-)
+if not camera.isOpened():
+    print("ERROR: USB Camera not detected!")
+    exit()
 
-# Prevent repeated switching from every frame.
-last_gesture = -1
-last_action_time = 0
-
-GESTURE_DELAY = 1.0
+print("SMART HOME AUTOMATION STARTED")
+print("Show 1 to 4 fingers to control devices")
+print("Close your fist to turn everything OFF")
+print("Press Q to exit")
 
 
-def set_relay(relay_pin, state):
-    """
-    Turn a relay ON or OFF.
-    """
-
-    if state:
-        GPIO.output(relay_pin, RELAY_ON)
-    else:
-        GPIO.output(relay_pin, RELAY_OFF)
-
-
-def turn_all_off():
-    """
-    Turn all connected devices OFF.
-    """
-
-    for relay_pin in RELAY_PINS:
-        set_relay(relay_pin, False)
-
-
-def toggle_relay(relay_pin):
-    """
-    Toggle the selected relay state.
-    """
-
-    current_state = GPIO.input(relay_pin)
-
-    if current_state == RELAY_OFF:
-        set_relay(relay_pin, True)
-        return "ON"
-
-    set_relay(relay_pin, False)
-    return "OFF"
-
-
-def process_gesture(finger_count):
-    """
-    Control devices according to the number
-    of detected fingers.
-    """
-
-    if finger_count == 1:
-        state = toggle_relay(RELAY_LED)
-        return "LED " + state
-
-    if finger_count == 2:
-        state = toggle_relay(RELAY_FAN)
-        return "FAN " + state
-
-    if finger_count == 3:
-        state = toggle_relay(RELAY_PUMP)
-        return "WATER PUMP " + state
-
-    if finger_count == 4:
-        state = toggle_relay(RELAY_BUZZER)
-        return "BUZZER " + state
-
-    if finger_count == 5:
-        turn_all_off()
-        return "ALL DEVICES OFF"
-
-    return "SHOW 1 TO 5 FINGERS"
-
-
-status_message = "System Ready"
+# =====================================
+# MAIN PROGRAM
+# =====================================
 
 try:
+
     while True:
+
         success, frame = camera.read()
 
         if not success:
-            print("Camera frame could not be read.")
+            print("Camera reading error")
             break
 
+        # Mirror camera image
         frame = cv2.flip(frame, 1)
 
-        hands, frame = detector.findHands(
-            frame,
-            draw=True
+        # Convert BGR to RGB
+        rgb_frame = cv2.cvtColor(
+            frame, cv2.COLOR_BGR2RGB
         )
+
+        # Detect hand
+        results = hands.process(rgb_frame)
 
         finger_count = 0
 
-        if hands:
-            hand = hands[0]
+        if results.multi_hand_landmarks:
 
-            finger_list = detector.fingersUp(hand)
-            finger_count = finger_list.count(1)
+            for hand_landmarks in results.multi_hand_landmarks:
 
-            current_time = time.time()
-
-            if (
-                finger_count != last_gesture
-                and current_time - last_action_time
-                &gt;= GESTURE_DELAY
-            ):
-                status_message = process_gesture(
-                    finger_count
+                # Draw hand landmarks
+                mp_draw.draw_landmarks(
+                    frame,
+                    hand_landmarks,
+                    mp_hands.HAND_CONNECTIONS
                 )
 
-                last_gesture = finger_count
-                last_action_time = current_time
+                # Count fingers
+                finger_count = count_fingers(
+                    hand_landmarks
+                )
 
-        else:
-            last_gesture = -1
+        # Limit output to four fingers
+        finger_count = min(finger_count, 4)
 
-        cv2.rectangle(
-            frame,
-            (10, 10),
-            (630, 115),
-            (15, 23, 42),
-            -1
-        )
+        # Control relay
+        control_relays(finger_count)
 
-        cv2.putText(
-            frame,
-            "SMART HOME AUTOMATION",
-            (25, 45),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.8,
-            (255, 255, 255),
-            2
-        )
-
+        # Display detected finger count
         cv2.putText(
             frame,
             "Fingers: " + str(finger_count),
-            (25, 78),
+            (20, 50),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 255, 255),
-            2
-        )
-
-        cv2.putText(
-            frame,
-            status_message,
-            (200, 78),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
+            1,
             (0, 255, 0),
             2
         )
 
+        # Display system status
+        status = "ALL OFF" if finger_count == 0 else "OUTPUT ACTIVE"
+
         cv2.putText(
             frame,
-            "Press Q to exit",
-            (25, 105),
+            status,
+            (20, 100),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (200, 220, 255),
-            1
+            0.8,
+            (0, 255, 255),
+            2
         )
 
         cv2.imshow(
-            "Smart Home Automation",
+            "SMART HOME AUTOMATION",
             frame
         )
 
-        key = cv2.waitKey(1) &amp; 0xFF
-
-        if key == ord("q"):
+        # Exit when Q is pressed
+        if cv2.waitKey(1) &amp; 0xFF == ord('q'):
             break
 
+
 except KeyboardInterrupt:
-    print("Program stopped by user.")
+    print("Program interrupted")
+
 
 finally:
-    turn_all_off()
+
+    # Turn all relays OFF
+    for relay in relays:
+        relay.off()
+        relay.close()
 
     camera.release()
-    cv2.destroyAllWindows()
-    GPIO.cleanup()
 
-    print("GPIO cleaned and all devices turned OFF.")</code></pre>
+    cv2.destroyAllWindows()
+
+    print("SMART HOME SYSTEM STOPPED")</code></pre>
 
             <a
                 href="smart_home.py"
@@ -1650,7 +1532,9 @@ finally:
                 </li>
 
                 <li>
-                    Open the terminal in the code folder.
+                    Open the terminal in the code folder and activate the
+                    virtual environment using
+                    <strong>source ~/mp-env/bin/activate</strong>.
                 </li>
 
                 <li>
@@ -1659,11 +1543,18 @@ finally:
                 </li>
 
                 <li>
-                    Show one to four fingers to control the devices.
+                    Show one to four fingers. The first relay channels
+                    turn ON according to the number of detected fingers.
                 </li>
 
                 <li>
-                    Show five fingers to turn all devices OFF.
+                    Show five fingers to turn all four devices ON.
+                    The displayed finger count will be limited to four.
+                </li>
+
+                <li>
+                    Close your fist or move your hand out of the
+                    camera view to turn all devices OFF.
                 </li>
 
                 <li>
@@ -1673,8 +1564,8 @@ finally:
             </ol>
 
             <div class="success-note">
-                The camera window displays the detected fingers and the
-                current appliance control action.
+                The camera window displays the detected finger count
+                and the current status: ALL OFF or OUTPUT ACTIVE.
             </div>
 
         </section>
@@ -1703,16 +1594,18 @@ finally:
                             <td>Camera is not opening</td>
                             <td>Incorrect camera index</td>
                             <td>
-                                Change VideoCapture(0) to VideoCapture(1).
+                                Change VideoCapture(0) to VideoCapture(1)
+                                if the camera uses index 1.
                             </td>
                         </tr>
 
                         <tr>
                             <td>Relay is always ON</td>
-                            <td>Relay is active LOW</td>
+                            <td>Incorrect relay configuration</td>
                             <td>
-                                Keep RELAY_ON as GPIO.LOW and RELAY_OFF
-                                as GPIO.HIGH.
+                                Check that OutputDevice uses
+                                active_high=False for an active-LOW
+                                relay module.
                             </td>
                         </tr>
 
@@ -1729,8 +1622,9 @@ finally:
                             <td>Device switches repeatedly</td>
                             <td>Gesture is changing rapidly</td>
                             <td>
-                                Hold the hand steady and increase
-                                GESTURE_DELAY.
+                                Hold the hand steady and improve
+                                the lighting. The program updates
+                                the output every frame.
                             </td>
                         </tr>
 
@@ -1738,8 +1632,9 @@ finally:
                             <td>GPIO permission error</td>
                             <td>Insufficient permission</td>
                             <td>
-                                Run the code using sudo or verify Raspberry
-                                Pi GPIO permissions.
+                                Verify Raspberry Pi GPIO permissions and
+                                the GPIO Zero pin factory in the virtual
+                                environment.
                             </td>
                         </tr>
 

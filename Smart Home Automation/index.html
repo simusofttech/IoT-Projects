@@ -1498,77 +1498,90 @@ finally:
 
         <!-- Operating Steps -->
 
-        <section class="section" id="steps">
+<section class="section" id="steps">
 
-            <h2>Steps to Operate the Project</h2>
+    <h2>Steps to Operate the Project</h2>
 
-            <ol>
+    <ol>
 
-                <li>
-                    Connect the relay module to the Raspberry Pi according
-                    to the connection table.
-                </li>
+        <li>
+            Connect the relay module to the Raspberry Pi according
+            to the connection table.
+        </li>
 
-                <li>
-                    Connect the USB camera to the Raspberry Pi.
-                </li>
+        <li>
+            Connect the USB camera to the Raspberry Pi.
+        </li>
 
-                <li>
-                    Connect the LED, fan, water pump and buzzer to their
-                    respective relay channels.
-                </li>
+        <li>
+            Connect the LED, fan, water pump and buzzer to their
+            respective relay channels.
+        </li>
 
-                <li>
-                    Switch ON the Raspberry Pi and open the terminal.
-                </li>
+        <li>
+            Switch ON the Raspberry Pi and open the terminal.
+        </li>
 
-                <li>
-                    Install the required Python libraries.
-                </li>
+        <li>
+            Install the required Python libraries.
+        </li>
 
-                <li>
-                    Save the Python program as
-                    <strong>smart_home.py</strong>.
-                </li>
+        <li>
+            Save the Python program as
+            <strong>smart_home.py</strong>.
+        </li>
 
-                <li>
-                    Open the terminal in the code folder and activate the
-                    virtual environment using
-                    <strong>source ~/mp-env/bin/activate</strong>.
-                </li>
+        <li>
+            Activate the Python virtual environment using
+            <strong>source ~/mp-env/bin/activate</strong>.
+        </li>
 
-                <li>
-                    Run the program using:
-                    <strong>python3 smart_home.py</strong>
-                </li>
+        <li>
+            Run the program using
+            <strong>python3 smart_home.py</strong>.
+        </li>
 
-                <li>
-                    Show one to four fingers. The first relay channels
-                    turn ON according to the number of detected fingers.
-                </li>
+        <li>
+            Place your hand in front of the USB camera.
+        </li>
 
-                <li>
-                    Show five fingers to turn all four devices ON.
-                    The displayed finger count will be limited to four.
-                </li>
+        <li>
+            Raise the index finger to turn ON the LED.
+        </li>
 
-                <li>
-                    Close your fist or move your hand out of the
-                    camera view to turn all devices OFF.
-                </li>
+        <li>
+            Raise the index and middle fingers to turn ON
+            the LED and fan.
+        </li>
 
-                <li>
-                    Press the Q key to stop the program.
-                </li>
+        <li>
+            Raise the index, middle and ring fingers to turn ON
+            the LED, fan and water pump.
+        </li>
 
-            </ol>
+        <li>
+            Raise all four fingers to turn ON the LED,
+            fan, water pump and buzzer.
+        </li>
 
-            <div class="success-note">
-                The camera window displays the detected finger count
-                and the current status: ALL OFF or OUTPUT ACTIVE.
-            </div>
+        <li>
+            Close all four fingers to turn OFF
+            all connected devices.
+        </li>
 
-        </section>
+        <li>
+            Press the Q key to stop the program.
+        </li>
+
+    </ol>
+
+    <div class="success-note">
+        The camera window displays the detected finger count
+        and the current status. The relay channels operate
+        according to the number of raised fingers.
+    </div>
+
+</section>
 
         <!-- Troubleshooting -->
 
